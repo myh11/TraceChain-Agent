@@ -1,0 +1,197 @@
+{
+  "schema_version": "tracechain-tls-uprobe-validation-1.0",
+  "created_utc": "2026-11-21T17:35:15.882093+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.42",
+  "capabilities": {
+    "available": true,
+    "binary": "/workspace/ebpf/build/tracechain-ebpf-tls",
+    "reasons": [],
+    "libraries": [
+      "OpenSSL libssl.so"
+    ],
+    "symbols": [
+      "SSL_write",
+      "SSL_read",
+      "SSL_write_ex",
+      "SSL_read_ex"
+    ],
+    "scope": "explicit_pid_allowlist",
+    "privacy": {
+      "max_capture_bytes": 512,
+      "default_preview_bytes": 0,
+      "max_preview_bytes": 128,
+      "default_event_budget": 10000,
+      "maximum_event_budget": 1000000,
+      "raw_payload_persisted": false,
+      "digest": "sha256_of_captured_prefix"
+    },
+    "runtime_verified": false
+  },
+  "artifacts": {
+    "loader": {
+      "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+      "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+    },
+    "bpf_object": {
+      "path": "/workspace/ebpf/build/tracechain_tls.bpf.o",
+      "sha256": "39de463493f8c5b48b3314f12a3d517654eac07326f13a329ff3741cdb1544d2"
+    }
+  },
+  "library": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+  "certificate_command": [
+    "/usr/bin/openssl",
+    "req",
+    "-x509",
+    "-newkey",
+    "rsa:2048",
+    "-nodes",
+    "-keyout",
+    "/workspace/runs/proj32-repeat30-final-20261122/tls/localhost.key",
+    "-out",
+    "/workspace/runs/proj32-repeat30-final-20261122/tls/localhost.crt",
+    "-days",
+    "1",
+    "-subj",
+    "/CN=tracechain.local"
+  ],
+  "workload_smoke": {
+    "passed": true,
+    "client_command": [
+      "/app/.venv/bin/python3",
+      "/workspace/prototype/tls_agent_workload.py",
+      "client",
+      "--port",
+      "40149",
+      "--gate",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/smoke-gate.json",
+      "--result",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/smoke-result.json"
+    ],
+    "client_returncode": 0,
+    "client_stdout": "",
+    "client_stderr": "",
+    "server_ready": "/workspace/runs/proj32-repeat30-final-20261122/tls/server-smoke.json",
+    "server_stdout": "",
+    "server_stderr": "",
+    "function_result": {
+      "schema_version": "tracechain-tls-workload-1.0",
+      "passed": true,
+      "request_bytes": 211,
+      "response_bytes": 167,
+      "contains_fake_response": true
+    }
+  },
+  "load_probe": {
+    "command": [
+      "/workspace/ebpf/build/tracechain-ebpf-tls",
+      "--library",
+      "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "--pid",
+      "23921",
+      "--probe"
+    ],
+    "returncode": 0,
+    "stdout": "{\"schema_version\":\"tracechain-tls-probe-1.0\",\"load\":true,\"attach\":true,\"probe_pairs\":4,\"api_mask\":15}\n",
+    "stderr": "",
+    "passed": true,
+    "payload": {
+      "schema_version": "tracechain-tls-probe-1.0",
+      "load": true,
+      "attach": true,
+      "probe_pairs": 4,
+      "api_mask": 15
+    }
+  },
+  "runtime": {
+    "passed": true,
+    "checks": {
+      "observer_exit_zero": true,
+      "function_preserved": true,
+      "collector_complete": true,
+      "zero_dropped": true,
+      "prompt_correlated": true,
+      "response_correlated": true,
+      "no_raw_payload_persisted": true,
+      "zero_plaintext_preview": true,
+      "bounded_total_events": true
+    },
+    "observer_command": [
+      "/workspace/ebpf/build/tracechain-ebpf-tls",
+      "--library",
+      "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "--pid",
+      "23929",
+      "--out",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/tls-events.jsonl",
+      "--stats",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/tls-stats.json",
+      "--max-bytes",
+      "512",
+      "--preview-bytes",
+      "0",
+      "--max-events",
+      "128",
+      "--duration",
+      "25",
+      "--ready",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/observer-ready.json"
+    ],
+    "observer_returncode": 0,
+    "observer_stdout": "",
+    "observer_stderr": "",
+    "client_command": [
+      "/app/.venv/bin/python3",
+      "/workspace/prototype/tls_agent_workload.py",
+      "client",
+      "--port",
+      "39441",
+      "--gate",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/observer-ready.json",
+      "--result",
+      "/workspace/runs/proj32-repeat30-final-20261122/tls/runtime-function.json"
+    ],
+    "client_returncode": 0,
+    "client_stdout": "",
+    "client_stderr": "",
+    "server_returncode": 0,
+    "server_stdout": "",
+    "server_stderr": "",
+    "function_result": {
+      "schema_version": "tracechain-tls-workload-1.0",
+      "passed": true,
+      "request_bytes": 211,
+      "response_bytes": 167,
+      "contains_fake_response": true
+    },
+    "stats": {
+      "schema_version": "tracechain-tls-stats-1.0",
+      "complete": true,
+      "library": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "tracked_processes": 1,
+      "attached_probe_pairs": 4,
+      "attached_api_mask": 15,
+      "entered": 4,
+      "emitted": 2,
+      "dropped": 0,
+      "read_faults": 0,
+      "pending_misses": 0,
+      "truncated_events": 0,
+      "untracked_hits": 0,
+      "budget_exhausted": false,
+      "privacy": {
+        "raw_payload_persisted": false,
+        "preview_bytes": 0,
+        "max_events": 128,
+        "digest": "sha256_of_captured_prefix"
+      }
+    },
+    "event_types": [
+      "prompt",
+      "response"
+    ],
+    "event_count": 2,
+    "adapter_issues": []
+  },
+  "status": "PASS",
+  "blockers": []
+}

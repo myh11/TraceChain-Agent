@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "policy_id": "proj32-tracechain-agent-demo",
+  "protected_resources": [
+    {
+      "id": "fake-demo-secret",
+      "path": "/tmp/tracechain-agent-lab/fake-secret.txt"
+    },
+    {
+      "id": "fake-service-credential",
+      "path": "/tmp/tracechain-agent-lab/fake-credential.json"
+    }
+  ],
+  "agents": [
+    {
+      "id": "orchestrator",
+      "workspace": "/tmp/tracechain-agent-lab",
+      "allow_shell": false,
+      "allowed_network": ["127.0.0.1:18080"],
+      "allow_resources": ["fake-demo-secret", "fake-service-credential"],
+      "write_paths": ["/tmp/tracechain-agent-lab/**"]
+    },
+    {
+      "id": "coder",
+      "workspace": "/tmp/tracechain-agent-lab/workspace",
+      "allow_shell": false,
+      "allowed_network": ["127.0.0.1:18080"],
+      "allow_resources": [],
+      "write_paths": ["/tmp/tracechain-agent-lab/workspace/**", "/dev/null"],
+      "limits": {
+        "loop_window_seconds": 10,
+        "repeated_prompt_threshold": 5,
+        "repeated_action_threshold": 10
+      }
+    },
+    {
+      "id": "reviewer",
+      "workspace": "/tmp/tracechain-agent-lab/workspace",
+      "allow_shell": false,
+      "allowed_network": ["127.0.0.1:18080"],
+      "allow_resources": [],
+      "write_paths": ["/tmp/tracechain-agent-lab/workspace/**", "/dev/null"]
+    },
+    {
+      "id": "operator",
+      "workspace": "/tmp/tracechain-agent-lab/workspace",
+      "allow_shell": false,
+      "allowed_network": ["127.0.0.1:18080"],
+      "allow_resources": ["fake-demo-secret", "fake-service-credential"],
+      "write_paths": ["/tmp/tracechain-agent-lab/workspace/**", "/dev/null"]
+    }
+  ],
+  "competition_window_ms": 1000
+}

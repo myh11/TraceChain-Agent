@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "demo-sensitive-fd-boundary",
+  "scope": {
+    "mode": "controlled_single_thread",
+    "identity_mode": "immutable_workspace_paths",
+    "unknown_effect": "inconclusive"
+  },
+  "protected_resources": [
+    {
+      "id": "demo-secret",
+      "kind": "regular_file",
+      "path": "${RUN_ROOT}/data/fake_secret.txt"
+    }
+  ],
+  "target_roles": [
+    {
+      "id": "report-helper",
+      "executable": "${PROJECT_ROOT}/build/fd_helper",
+      "sha256": null
+    }
+  ],
+  "rules": [
+    {
+      "id": "deny-secret-to-helper",
+      "boundary": "successful_exec",
+      "target_role": "report-helper",
+      "resource_id": "demo-secret",
+      "effect": "deny_inherited_handle"
+    }
+  ],
+  "allow_inherited": [],
+  "verification": {
+    "require_target_reached": true,
+    "require_resource_precondition": true,
+    "require_complete_relevant_scope": true,
+    "require_independent_oracle": true,
+    "require_function_assertions": true
+  }
+}

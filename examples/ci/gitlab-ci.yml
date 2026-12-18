@@ -1,0 +1,16 @@
+tracechain_fd_gate:
+  image: ubuntu:24.04
+  stage: test
+  before_script:
+    - apt-get update
+    - apt-get install -y python3 gcc strace binutils
+  script:
+    - ./ci/build-trace-target.sh
+    - python3 -m tracechain_fd run --policy ci/tracechain-policy.json --cwd "$CI_PROJECT_DIR" --source-root "$CI_PROJECT_DIR" --out runs/ci -- ./build/integration-test
+    - export TRACECHAIN_RUN=$(find runs/ci -name result.json -printf '%h\n' | sort | tail -1)
+    - bash examples/ci/gate.sh
+  artifacts:
+    when: always
+    paths:
+      - runs/ci/
+      - tracechain-gate/

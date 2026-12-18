@@ -1,0 +1,24 @@
+pipeline {
+  agent { label 'linux' }
+  stages {
+    stage('Build trace target') {
+      steps { sh './ci/build-trace-target.sh' }
+    }
+    stage('TraceChain-FD collect') {
+      steps {
+        sh 'python3 -m tracechain_fd run --policy ci/tracechain-policy.json --cwd "$WORKSPACE" --source-root "$WORKSPACE" --out runs/ci -- ./build/integration-test'
+        sh 'find runs/ci -name result.json -printf "%h\\n" | sort | tail -1 > .tracechain-run'
+      }
+    }
+    stage('Security gate') {
+      steps {
+        sh 'TRACECHAIN_RUN=$(cat .tracechain-run) bash examples/ci/gate.sh'
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'runs/ci/**,tracechain-gate/**', fingerprint: true
+    }
+  }
+}

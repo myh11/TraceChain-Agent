@@ -1,0 +1,536 @@
+{
+  "artifact_kind": "fixture_semantics_test_only",
+  "not_implemented_here": [
+    "strace_collector",
+    "trace_parser",
+    "state_reconstructor",
+    "policy_analyzer",
+    "product_html_report"
+  ],
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "python": "3.12.3",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "strace_available": true
+  },
+  "source_sha256": "fa6f6f78938afc36914f5be34ef666fcd25a77032b333f465532f9256acdb956",
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "exposed",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "protected",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "partial",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "fixed_fcntl",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "fixed_dup3",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "fixed_close",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "fixed_f_dupfd",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "partial_f_dupfd",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "clear_cloexec",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "reopened",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "fd_reuse",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "to_stdout",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": false,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": false,
+        "reopened_by_path": false
+      },
+      "stdout": "",
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "helper_close_after_exec",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "helper_reopen",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": true
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "allowed",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "parent_close",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "parent_only_cloexec",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "multi_hop",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "multi_hop_fixed",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "overclosed",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": false,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": false,
+        "reopened_by_path": false
+      },
+      "stdout": "",
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "unfinished_resumed",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "vfork_order",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "clone_files",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "close_range_close",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "close_range_cloexec",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "close_range_partial",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "close_range_unshare",
+      "iteration": 1,
+      "expected_fd_count": 0,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 0,
+        "readable_sensitive_fd_count": 0,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "scm_rights",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "execveat",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "execveat_absolute",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "execveat_relative",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "execveat_cwd_relative",
+      "iteration": 1,
+      "expected_fd_count": 1,
+      "expected_output_ok": true,
+      "observed": {
+        "schema_version": "prototype-1",
+        "observed_sensitive_fd_count": 1,
+        "readable_sensitive_fd_count": 1,
+        "stdout_write_ok": true,
+        "reopened_by_path": false
+      },
+      "stdout": "HELPER_OK\n",
+      "returncode": 0,
+      "passed": true
+    }
+  ]
+}

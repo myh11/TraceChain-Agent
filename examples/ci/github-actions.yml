@@ -1,0 +1,48 @@
+name: TraceChain-FD 安全门禁
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  fd-boundary-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装采集依赖
+        run: sudo apt-get update && sudo apt-get install -y strace gcc binutils
+      - name: 构建带调试信息的测试程序
+        run: ./ci/build-trace-target.sh
+      - name: 真实采集与分析
+        run: |
+          python3 -m tracechain_fd run \
+            --policy ci/tracechain-policy.json \
+            --cwd "$PWD" --source-root "$PWD" --out runs/ci \
+            -- ./build/integration-test
+          find runs/ci -name result.json -printf '%h\n' | sort | tail -1 > .tracechain-run
+      - name: 执行门禁
+        id: gate
+        continue-on-error: true
+        run: |
+          run_dir=$(cat .tracechain-run)
+          python3 -m tracechain_fd gate "$run_dir" --out tracechain-gate
+      - name: 上传 SARIF 源码告警
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: tracechain-gate/tracechain-fd.sarif
+      - name: 上传可审计证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracechain-fd-evidence
+          path: |
+            runs/ci
+            tracechain-gate
+      - name: 应用门禁结论
+        if: steps.gate.outcome == 'failure'
+        run: exit 1

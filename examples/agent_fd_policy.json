@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "proj32-agent-fd-boundary",
+  "scope": {
+    "mode": "multi_thread_conservative",
+    "unknown_effect": "inconclusive"
+  },
+  "protected_resources": [
+    {
+      "id": "fake-demo-secret",
+      "kind": "regular_file",
+      "path": "/tmp/tracechain-agent-lab/fake-secret.txt"
+    }
+  ],
+  "target_roles": [
+    {
+      "id": "report-helper",
+      "executable": "/tmp/tracechain-agent-lab/agent_fd_helper"
+    }
+  ],
+  "rules": [
+    {
+      "id": "deny-agent-secret-inheritance",
+      "boundary": "successful_exec",
+      "target_role": "report-helper",
+      "resource_id": "fake-demo-secret",
+      "effect": "deny_inherited_handle"
+    }
+  ],
+  "allow_inherited": []
+}

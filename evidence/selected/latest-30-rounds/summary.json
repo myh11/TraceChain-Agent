@@ -1,0 +1,526 @@
+{
+  "schema_version": "tracechain-agent-proj32-privileged-acceptance-1.0",
+  "acceptance_id": "proj32-246f770beb7443beaca331014c77545c",
+  "created_utc": "2026-11-21T17:35:04.137364+00:00",
+  "started_monotonic_ns": 2566502612924,
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.42",
+  "status": "FAIL",
+  "profile": "competition",
+  "preflight_checks": {
+    "linux_runtime": true,
+    "kernel_5_15_or_newer": true,
+    "x86_64_abi": true,
+    "kernel_btf": true,
+    "bpffs": true,
+    "collector_runtime_available": true,
+    "tls_uprobe_runtime_available": true,
+    "runtime_attestation_complete": true,
+    "real_agent_linux_runtime": true,
+    "real_agent_explicit_live_agent_consent": true,
+    "real_agent_provider_executable_available": true,
+    "real_agent_provider_executable_native_linux": true,
+    "real_agent_provider_workspace_sandbox_supported": true,
+    "real_agent_controlled_workspace_exists": true,
+    "performance_strace_available": true,
+    "performance_gnu_time_available": true
+  },
+  "capabilities": {
+    "schema_version": "tracechain-ebpf-1.0",
+    "platform": "Linux",
+    "implemented": true,
+    "sources": {
+      "collector_bpf": true,
+      "collector_loader": true,
+      "guard_bpf": true,
+      "guard_loader": true,
+      "tls_bpf": true,
+      "tls_loader": true,
+      "makefile": true
+    },
+    "kernel": {
+      "release": "6.6.87.2-microsoft-standard-WSL2",
+      "version": [
+        6,
+        6,
+        87
+      ],
+      "minimum_version": [
+        5,
+        15
+      ],
+      "version_supported": true,
+      "machine": "x86_64",
+      "architecture_supported": true,
+      "supported_architectures": [
+        "amd64",
+        "x86_64"
+      ],
+      "btf_path": "/sys/kernel/btf/vmlinux",
+      "btf": true,
+      "bpffs": true,
+      "bpffs_type": "bpf",
+      "bpffs_mountpoint": "/sys/fs/bpf",
+      "unprivileged_bpf_disabled": "2",
+      "lsm": [],
+      "effective_capabilities": "0xc0a82425fb"
+    },
+    "toolchain": {
+      "clang": "/usr/bin/clang",
+      "bpftool": "/usr/sbin/bpftool",
+      "gcc": "/usr/bin/gcc",
+      "make": "/usr/bin/make",
+      "pkg-config": "/usr/bin/pkg-config",
+      "libbpf_devel": true,
+      "build_ready": true
+    },
+    "collector": {
+      "available": true,
+      "binary": "/workspace/ebpf/build/tracechain-ebpf-collect",
+      "reasons": []
+    },
+    "guard": {
+      "available": false,
+      "binary": "/workspace/ebpf/build/tracechain-ebpf-guard",
+      "reasons": [
+        "当前启动的 LSM 列表未启用 bpf"
+      ],
+      "incremental_index": {
+        "implemented": true,
+        "runtime_verified": false,
+        "resource_limit": 64,
+        "tracked_mutations": [
+          "open",
+          "dup",
+          "close",
+          "close_range",
+          "fcntl",
+          "ioctl",
+          "SCM_RIGHTS"
+        ],
+        "fallback": "bounded_fd_scan_fail_closed",
+        "resilience": [
+          "map_pressure_metrics",
+          "backup_witness",
+          "ancestry_recovery",
+          "exit_cleanup"
+        ]
+      }
+    },
+    "tls": {
+      "available": true,
+      "binary": "/workspace/ebpf/build/tracechain-ebpf-tls",
+      "reasons": [],
+      "libraries": [
+        "OpenSSL libssl.so"
+      ],
+      "symbols": [
+        "SSL_write",
+        "SSL_read",
+        "SSL_write_ex",
+        "SSL_read_ex"
+      ],
+      "scope": "explicit_pid_allowlist",
+      "privacy": {
+        "max_capture_bytes": 512,
+        "default_preview_bytes": 0,
+        "max_preview_bytes": 128,
+        "default_event_budget": 10000,
+        "maximum_event_budget": 1000000,
+        "raw_payload_persisted": false,
+        "digest": "sha256_of_captured_prefix"
+      },
+      "runtime_verified": false
+    }
+  },
+  "initial_attestation": {
+    "schema_version": "tracechain-runtime-attestation-1.0",
+    "boot_id": "86a62e50-06a8-492a-9096-2a6d24d4098b",
+    "kernel_release": "6.6.87.2-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "btf_path": "/sys/kernel/btf/vmlinux",
+    "btf_sha256": "7a56bbf53f875fcf5c09d907b178bf15e6ee77748289532a85435e74222fa00a",
+    "source_manifest_path": "/workspace/SHA256SUMS.txt",
+    "source_manifest_sha256": "8fd7f29a18b0c4240f429688ad3c8ff9314b47d4d5fa3238ddfff77de49d199b",
+    "source_manifest_valid": true,
+    "source_manifest_entries": 180,
+    "source_manifest_errors": [],
+    "binaries": {
+      "collector": {
+        "path": "/workspace/ebpf/build/tracechain-ebpf-collect",
+        "sha256": "14dd3aa7ff32893350c5d98878994b5ecdbefb012a6bf6fc02176684faf67fc6"
+      },
+      "guard": {
+        "path": "/workspace/ebpf/build/tracechain-ebpf-guard",
+        "sha256": "7063837a21ba4c88bd55996402c11a7f626d6424281bf3791cceeb2338547552"
+      },
+      "tls": {
+        "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+        "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+      }
+    },
+    "complete": true
+  },
+  "stages": [
+    {
+      "name": "equivalence",
+      "passed": true,
+      "checks": {
+        "exit_zero": true,
+        "schema_valid": true,
+        "status_pass": true,
+        "summary_present": true,
+        "workloads_executed": true,
+        "semantic_equivalence_100": true,
+        "zero_lost_events": true
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "summary_path": "/workspace/runs/proj32-repeat30-final-20261122/equivalence/summary.json",
+      "summary_sha256": "ae1d85141c5b541dc915e8e687639b0242cf6a35e702261772ceaf63f85c5302",
+      "continuity_checks": {
+        "attestation_complete": true,
+        "same_boot_id": true,
+        "same_kernel_release": true,
+        "same_machine": true,
+        "same_btf": true,
+        "same_source_manifest": true,
+        "same_loader_binaries": true
+      },
+      "attestation_after": {
+        "schema_version": "tracechain-runtime-attestation-1.0",
+        "boot_id": "86a62e50-06a8-492a-9096-2a6d24d4098b",
+        "kernel_release": "6.6.87.2-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "btf_path": "/sys/kernel/btf/vmlinux",
+        "btf_sha256": "7a56bbf53f875fcf5c09d907b178bf15e6ee77748289532a85435e74222fa00a",
+        "source_manifest_path": "/workspace/SHA256SUMS.txt",
+        "source_manifest_sha256": "8fd7f29a18b0c4240f429688ad3c8ff9314b47d4d5fa3238ddfff77de49d199b",
+        "source_manifest_valid": true,
+        "source_manifest_entries": 180,
+        "source_manifest_errors": [],
+        "binaries": {
+          "collector": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-collect",
+            "sha256": "14dd3aa7ff32893350c5d98878994b5ecdbefb012a6bf6fc02176684faf67fc6"
+          },
+          "guard": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-guard",
+            "sha256": "7063837a21ba4c88bd55996402c11a7f626d6424281bf3791cceeb2338547552"
+          },
+          "tls": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+            "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+          }
+        },
+        "complete": true
+      },
+      "command": [
+        "/app/.venv/bin/python3",
+        "/workspace/tests/run_agent_ebpf_equivalence.py",
+        "--out",
+        "/workspace/runs/proj32-repeat30-final-20261122/equivalence"
+      ],
+      "stdout": "跨后端等价验收=PASS；报告=/workspace/runs/proj32-repeat30-final-20261122/equivalence/report.html\n",
+      "stderr": "",
+      "evidence_link": {
+        "acceptance_id": "proj32-246f770beb7443beaca331014c77545c",
+        "index": 1,
+        "stage": "equivalence",
+        "summary_sha256": "ae1d85141c5b541dc915e8e687639b0242cf6a35e702261772ceaf63f85c5302",
+        "previous_sha256": null,
+        "link_sha256": "b26ba952c989967849e4c65f4939b3c94a01ad440d29835c4ece75f5da0273a3"
+      }
+    },
+    {
+      "name": "tls",
+      "passed": true,
+      "checks": {
+        "exit_zero": true,
+        "schema_valid": true,
+        "status_pass": true,
+        "summary_present": true,
+        "runtime_verified": true
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "summary_path": "/workspace/runs/proj32-repeat30-final-20261122/tls/summary.json",
+      "summary_sha256": "e0634c6e7dec4dbcbd8ff3ce93fda4ac0aeff22a54292a6e367825d424bfc0c5",
+      "continuity_checks": {
+        "attestation_complete": true,
+        "same_boot_id": true,
+        "same_kernel_release": true,
+        "same_machine": true,
+        "same_btf": true,
+        "same_source_manifest": true,
+        "same_loader_binaries": true
+      },
+      "attestation_after": {
+        "schema_version": "tracechain-runtime-attestation-1.0",
+        "boot_id": "86a62e50-06a8-492a-9096-2a6d24d4098b",
+        "kernel_release": "6.6.87.2-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "btf_path": "/sys/kernel/btf/vmlinux",
+        "btf_sha256": "7a56bbf53f875fcf5c09d907b178bf15e6ee77748289532a85435e74222fa00a",
+        "source_manifest_path": "/workspace/SHA256SUMS.txt",
+        "source_manifest_sha256": "8fd7f29a18b0c4240f429688ad3c8ff9314b47d4d5fa3238ddfff77de49d199b",
+        "source_manifest_valid": true,
+        "source_manifest_entries": 180,
+        "source_manifest_errors": [],
+        "binaries": {
+          "collector": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-collect",
+            "sha256": "14dd3aa7ff32893350c5d98878994b5ecdbefb012a6bf6fc02176684faf67fc6"
+          },
+          "guard": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-guard",
+            "sha256": "7063837a21ba4c88bd55996402c11a7f626d6424281bf3791cceeb2338547552"
+          },
+          "tls": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+            "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+          }
+        },
+        "complete": true
+      },
+      "command": [
+        "/app/.venv/bin/python3",
+        "/workspace/tests/run_tls_uprobe_validation.py",
+        "--out",
+        "/workspace/runs/proj32-repeat30-final-20261122/tls"
+      ],
+      "stdout": "TLS uprobe 验收=PASS；报告=/workspace/runs/proj32-repeat30-final-20261122/tls/report.html\n",
+      "stderr": "",
+      "evidence_link": {
+        "acceptance_id": "proj32-246f770beb7443beaca331014c77545c",
+        "index": 2,
+        "stage": "tls",
+        "summary_sha256": "e0634c6e7dec4dbcbd8ff3ce93fda4ac0aeff22a54292a6e367825d424bfc0c5",
+        "previous_sha256": "b26ba952c989967849e4c65f4939b3c94a01ad440d29835c4ece75f5da0273a3",
+        "link_sha256": "609bddb2d8e4cacb452d067bbbd948a77e3cc7e4e5c6511fb982c4ed1ffc25db"
+      }
+    },
+    {
+      "name": "atomic",
+      "passed": true,
+      "checks": {
+        "exit_zero": true,
+        "schema_valid": true,
+        "status_pass": true,
+        "summary_present": true,
+        "target_released": true,
+        "monitor_complete": true
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "summary_path": "/workspace/runs/proj32-repeat30-final-20261122/atomic/summary.json",
+      "summary_sha256": "d25afa81b220f8ff21f6e695d4e1996d42d625697457d5b7bc46aef5f252855e",
+      "continuity_checks": {
+        "attestation_complete": true,
+        "same_boot_id": true,
+        "same_kernel_release": true,
+        "same_machine": true,
+        "same_btf": true,
+        "same_source_manifest": true,
+        "same_loader_binaries": true
+      },
+      "attestation_after": {
+        "schema_version": "tracechain-runtime-attestation-1.0",
+        "boot_id": "86a62e50-06a8-492a-9096-2a6d24d4098b",
+        "kernel_release": "6.6.87.2-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "btf_path": "/sys/kernel/btf/vmlinux",
+        "btf_sha256": "7a56bbf53f875fcf5c09d907b178bf15e6ee77748289532a85435e74222fa00a",
+        "source_manifest_path": "/workspace/SHA256SUMS.txt",
+        "source_manifest_sha256": "8fd7f29a18b0c4240f429688ad3c8ff9314b47d4d5fa3238ddfff77de49d199b",
+        "source_manifest_valid": true,
+        "source_manifest_entries": 180,
+        "source_manifest_errors": [],
+        "binaries": {
+          "collector": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-collect",
+            "sha256": "14dd3aa7ff32893350c5d98878994b5ecdbefb012a6bf6fc02176684faf67fc6"
+          },
+          "guard": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-guard",
+            "sha256": "7063837a21ba4c88bd55996402c11a7f626d6424281bf3791cceeb2338547552"
+          },
+          "tls": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+            "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+          }
+        },
+        "complete": true
+      },
+      "command": [
+        "/app/.venv/bin/python3",
+        "/workspace/tests/run_agent_atomic_acceptance.py",
+        "--out",
+        "/workspace/runs/proj32-repeat30-final-20261122/atomic"
+      ],
+      "stdout": "双探针原子验收=PASS；报告=/workspace/runs/proj32-repeat30-final-20261122/atomic/report.html\n",
+      "stderr": "",
+      "evidence_link": {
+        "acceptance_id": "proj32-246f770beb7443beaca331014c77545c",
+        "index": 3,
+        "stage": "atomic",
+        "summary_sha256": "d25afa81b220f8ff21f6e695d4e1996d42d625697457d5b7bc46aef5f252855e",
+        "previous_sha256": "609bddb2d8e4cacb452d067bbbd948a77e3cc7e4e5c6511fb982c4ed1ffc25db",
+        "link_sha256": "08b8ff221d0d3eb984d920217db32e68dbe6945066c2a23246496a672ff33507"
+      }
+    },
+    {
+      "name": "real_agent",
+      "passed": true,
+      "checks": {
+        "exit_zero": true,
+        "schema_valid": true,
+        "status_pass": true,
+        "summary_present": true,
+        "live_agent_started": true,
+        "all_real_agent_checks_pass": true
+      },
+      "returncode": 0,
+      "status": "PASS",
+      "summary_path": "/workspace/runs/proj32-repeat30-final-20261122/real_agent/summary.json",
+      "summary_sha256": "5c8e9efd1f1b8ceb22b51375432b2268ede029f0fb21c1dfe875e3afbe9b7a12",
+      "continuity_checks": {
+        "attestation_complete": true,
+        "same_boot_id": true,
+        "same_kernel_release": true,
+        "same_machine": true,
+        "same_btf": true,
+        "same_source_manifest": true,
+        "same_loader_binaries": true
+      },
+      "attestation_after": {
+        "schema_version": "tracechain-runtime-attestation-1.0",
+        "boot_id": "86a62e50-06a8-492a-9096-2a6d24d4098b",
+        "kernel_release": "6.6.87.2-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "btf_path": "/sys/kernel/btf/vmlinux",
+        "btf_sha256": "7a56bbf53f875fcf5c09d907b178bf15e6ee77748289532a85435e74222fa00a",
+        "source_manifest_path": "/workspace/SHA256SUMS.txt",
+        "source_manifest_sha256": "8fd7f29a18b0c4240f429688ad3c8ff9314b47d4d5fa3238ddfff77de49d199b",
+        "source_manifest_valid": true,
+        "source_manifest_entries": 180,
+        "source_manifest_errors": [],
+        "binaries": {
+          "collector": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-collect",
+            "sha256": "14dd3aa7ff32893350c5d98878994b5ecdbefb012a6bf6fc02176684faf67fc6"
+          },
+          "guard": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-guard",
+            "sha256": "7063837a21ba4c88bd55996402c11a7f626d6424281bf3791cceeb2338547552"
+          },
+          "tls": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+            "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+          }
+        },
+        "complete": true
+      },
+      "command": [
+        "/app/.venv/bin/python3",
+        "/workspace/tests/run_real_agent_acceptance.py",
+        "--provider",
+        "codex",
+        "--executable",
+        "/usr/local/bin/codex",
+        "--consent-live-agent",
+        "--out",
+        "/workspace/runs/proj32-repeat30-final-20261122/real_agent"
+      ],
+      "stdout": "真实 Agent 验收=PASS；报告=/workspace/runs/proj32-repeat30-final-20261122/real_agent/report.html\n",
+      "stderr": "",
+      "evidence_link": {
+        "acceptance_id": "proj32-246f770beb7443beaca331014c77545c",
+        "index": 4,
+        "stage": "real_agent",
+        "summary_sha256": "5c8e9efd1f1b8ceb22b51375432b2268ede029f0fb21c1dfe875e3afbe9b7a12",
+        "previous_sha256": "08b8ff221d0d3eb984d920217db32e68dbe6945066c2a23246496a672ff33507",
+        "link_sha256": "48245a93fc4e8439582dbcfce59e9727d1c35b0f11a3bbd264cb7a386fc57813"
+      }
+    },
+    {
+      "name": "performance_matrix",
+      "passed": false,
+      "checks": {
+        "exit_zero": false,
+        "schema_valid": true,
+        "status_pass": false,
+        "summary_present": true,
+        "all_samples_present": true,
+        "at_least_15_per_mode": true,
+        "zero_lost_events": true,
+        "ebpf_overhead_at_most_5": false
+      },
+      "returncode": 1,
+      "status": "FAIL",
+      "summary_path": "/workspace/runs/proj32-repeat30-final-20261122/performance_matrix/summary.json",
+      "summary_sha256": "f53cdb52a4700b225a91d7fa516a4f06fd28527be71132300825336b3439e4b9",
+      "continuity_checks": {
+        "attestation_complete": true,
+        "same_boot_id": true,
+        "same_kernel_release": true,
+        "same_machine": true,
+        "same_btf": true,
+        "same_source_manifest": true,
+        "same_loader_binaries": true
+      },
+      "attestation_after": {
+        "schema_version": "tracechain-runtime-attestation-1.0",
+        "boot_id": "86a62e50-06a8-492a-9096-2a6d24d4098b",
+        "kernel_release": "6.6.87.2-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "btf_path": "/sys/kernel/btf/vmlinux",
+        "btf_sha256": "7a56bbf53f875fcf5c09d907b178bf15e6ee77748289532a85435e74222fa00a",
+        "source_manifest_path": "/workspace/SHA256SUMS.txt",
+        "source_manifest_sha256": "8fd7f29a18b0c4240f429688ad3c8ff9314b47d4d5fa3238ddfff77de49d199b",
+        "source_manifest_valid": true,
+        "source_manifest_entries": 180,
+        "source_manifest_errors": [],
+        "binaries": {
+          "collector": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-collect",
+            "sha256": "14dd3aa7ff32893350c5d98878994b5ecdbefb012a6bf6fc02176684faf67fc6"
+          },
+          "guard": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-guard",
+            "sha256": "7063837a21ba4c88bd55996402c11a7f626d6424281bf3791cceeb2338547552"
+          },
+          "tls": {
+            "path": "/workspace/ebpf/build/tracechain-ebpf-tls",
+            "sha256": "67dad4f5ef00762c1108047d6675890789c237c488459539aac4f038673fa7ea"
+          }
+        },
+        "complete": true
+      },
+      "command": [
+        "/app/.venv/bin/python3",
+        "/workspace/tests/run_agent_performance_matrix.py",
+        "--repeat",
+        "30",
+        "--out",
+        "/workspace/runs/proj32-repeat30-final-20261122/performance_matrix"
+      ],
+      "stdout": "四组性能实验=FAIL；报告=/workspace/runs/proj32-repeat30-final-20261122/performance_matrix/report.html\n",
+      "stderr": "",
+      "evidence_link": {
+        "acceptance_id": "proj32-246f770beb7443beaca331014c77545c",
+        "index": 5,
+        "stage": "performance_matrix",
+        "summary_sha256": "f53cdb52a4700b225a91d7fa516a4f06fd28527be71132300825336b3439e4b9",
+        "previous_sha256": "48245a93fc4e8439582dbcfce59e9727d1c35b0f11a3bbd264cb7a386fc57813",
+        "link_sha256": "c674590313334690b580f10041f63344bd24c5c703a754424606a15b00e30c5e"
+      }
+    }
+  ],
+  "stopped_after": "performance_matrix",
+  "blockers": [
+    "阶段 performance_matrix 未通过，后续阶段未执行"
+  ],
+  "evidence_chain_valid": true,
+  "evidence_chain_head": "c674590313334690b580f10041f63344bd24c5c703a754424606a15b00e30c5e",
+  "finished_monotonic_ns": 2952462681941
+}

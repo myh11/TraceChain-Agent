@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "event_id": "run-demo:e0003",
+  "process_key": "run-demo:p100:b1",
+  "local_seq": 3,
+  "syscall": "dup",
+  "phase": "complete",
+  "typed_args": {
+    "oldfd": 3
+  },
+  "result": {
+    "ok": true,
+    "value": 7,
+    "errno": null
+  },
+  "raw_refs": [
+    {
+      "file": "raw/trace.log",
+      "line": 12
+    }
+  ],
+  "parse_status": "ok"
+}

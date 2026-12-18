@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-demo",
+  "pipeline_status": "complete",
+  "coverage_status": "within_declared_scope",
+  "policy_decision": "VIOLATION",
+  "findings": [
+    {
+      "finding_id": "f1",
+      "rule_id": "deny-secret-to-helper",
+      "resource_id": "demo-secret",
+      "boundary_id": "exec-2",
+      "decision": "VIOLATION",
+      "reason_code": "DUP_CLEARED_CLOEXEC",
+      "residual_slots": [
+        {
+          "fd": 7,
+          "generation": 1
+        }
+      ],
+      "evidence_ids": [
+        "e1",
+        "e3",
+        "e4",
+        "e7"
+      ]
+    }
+  ],
+  "verification": {
+    "target_reached": true,
+    "resource_precondition": true,
+    "oracle_consistency": "match",
+    "function_status": "pass",
+    "repair_status": "FAIL_SECURITY"
+  }
+}

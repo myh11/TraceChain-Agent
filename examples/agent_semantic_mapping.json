@@ -1,0 +1,28 @@
+{
+  "schema_version": "tracechain-semantic-mapping-1.0",
+  "provider": "generic-agent-jsonl",
+  "clock": {
+    "field": "timestamp_ms",
+    "domain": "wall",
+    "unit": "ms"
+  },
+  "fields": {
+    "event_type": "kind",
+    "event_id": "id",
+    "pid": "process.pid",
+    "tid": "process.tid",
+    "agent_id": "agent.id",
+    "session_id": "session.id",
+    "turn_id": "turn.id",
+    "tool_call_id": "tool.call_id",
+    "tool_name": "tool.name",
+    "text": "message.content",
+    "status": "tool.status"
+  },
+  "event_types": {
+    "user.prompt": "prompt",
+    "model.response": "response",
+    "tool.start": "tool_call_start",
+    "tool.end": "tool_call_end"
+  }
+}

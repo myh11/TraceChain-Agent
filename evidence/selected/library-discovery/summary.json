@@ -1,0 +1,14 @@
+{
+  "schema_version": "tracechain-tls-library-discovery-validation-1.0",
+  "created_utc": "2026-11-21T16:53:17.497505+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "scope": "process_maps_and_exported_SSL_symbols_only; no_ebpf_probe_loaded",
+  "status": "PASS",
+  "checks": {
+    "two_live_processes_share_verified_library": true,
+    "non_ssl_process_rejected": true
+  },
+  "library": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+  "tracked_process_count": 2
+}

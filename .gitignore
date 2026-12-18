@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+ebpf/build/
+webapp/data/
+runs/
+.chart-data-*/
+.codex-presentation-build/
+*.log
+.env
+.env.*
+*.key
+*.pem
+*.p12
+.pytest_cache/
+node_modules/

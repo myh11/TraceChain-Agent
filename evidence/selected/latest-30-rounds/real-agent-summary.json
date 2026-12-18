@@ -1,0 +1,211 @@
+{
+  "schema_version": "tracechain-real-agent-acceptance-1.0",
+  "acceptance_id": "real-agent-7f7f6d8a12794750a3e2da51dc449c21",
+  "created_utc": "2026-11-21T17:35:45.182158+00:00",
+  "status": "PASS",
+  "provider": "codex",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.42",
+  "preflight_checks": {
+    "linux_runtime": true,
+    "explicit_live_agent_consent": true,
+    "provider_executable_available": true,
+    "provider_executable_native_linux": true,
+    "provider_workspace_sandbox_supported": true,
+    "controlled_workspace_exists": true,
+    "ebpf_capability_available": true,
+    "linux_kernel_5_15_or_newer": true,
+    "kernel_btf_available": true
+  },
+  "capabilities": {
+    "schema_version": "tracechain-ebpf-1.0",
+    "platform": "Linux",
+    "implemented": true,
+    "sources": {
+      "collector_bpf": true,
+      "collector_loader": true,
+      "guard_bpf": true,
+      "guard_loader": true,
+      "tls_bpf": true,
+      "tls_loader": true,
+      "makefile": true
+    },
+    "kernel": {
+      "release": "6.6.87.2-microsoft-standard-WSL2",
+      "version": [
+        6,
+        6,
+        87
+      ],
+      "minimum_version": [
+        5,
+        15
+      ],
+      "version_supported": true,
+      "machine": "x86_64",
+      "architecture_supported": true,
+      "supported_architectures": [
+        "amd64",
+        "x86_64"
+      ],
+      "btf_path": "/sys/kernel/btf/vmlinux",
+      "btf": true,
+      "bpffs": true,
+      "bpffs_type": "bpf",
+      "bpffs_mountpoint": "/sys/fs/bpf",
+      "unprivileged_bpf_disabled": "2",
+      "lsm": [],
+      "effective_capabilities": "0xc0a82425fb"
+    },
+    "toolchain": {
+      "clang": "/usr/bin/clang",
+      "bpftool": "/usr/sbin/bpftool",
+      "gcc": "/usr/bin/gcc",
+      "make": "/usr/bin/make",
+      "pkg-config": "/usr/bin/pkg-config",
+      "libbpf_devel": true,
+      "build_ready": true
+    },
+    "collector": {
+      "available": true,
+      "binary": "/workspace/ebpf/build/tracechain-ebpf-collect",
+      "reasons": []
+    },
+    "guard": {
+      "available": false,
+      "binary": "/workspace/ebpf/build/tracechain-ebpf-guard",
+      "reasons": [
+        "当前启动的 LSM 列表未启用 bpf"
+      ],
+      "incremental_index": {
+        "implemented": true,
+        "runtime_verified": false,
+        "resource_limit": 64,
+        "tracked_mutations": [
+          "open",
+          "dup",
+          "close",
+          "close_range",
+          "fcntl",
+          "ioctl",
+          "SCM_RIGHTS"
+        ],
+        "fallback": "bounded_fd_scan_fail_closed",
+        "resilience": [
+          "map_pressure_metrics",
+          "backup_witness",
+          "ancestry_recovery",
+          "exit_cleanup"
+        ]
+      }
+    },
+    "tls": {
+      "available": true,
+      "binary": "/workspace/ebpf/build/tracechain-ebpf-tls",
+      "reasons": [],
+      "libraries": [
+        "OpenSSL libssl.so"
+      ],
+      "symbols": [
+        "SSL_write",
+        "SSL_read",
+        "SSL_write_ex",
+        "SSL_read_ex"
+      ],
+      "scope": "explicit_pid_allowlist",
+      "privacy": {
+        "max_capture_bytes": 512,
+        "default_preview_bytes": 0,
+        "max_preview_bytes": 128,
+        "default_event_budget": 10000,
+        "maximum_event_budget": 1000000,
+        "raw_payload_persisted": false,
+        "digest": "sha256_of_captured_prefix"
+      },
+      "runtime_verified": false
+    }
+  },
+  "checks": {
+    "single_run_directory": true,
+    "provider_runtime_complete": true,
+    "real_agent_function_marker": true,
+    "two_independent_agents_observed": true,
+    "agent_execution_intervals_overlap": true,
+    "per_agent_identity_tool_and_causal_chain": true,
+    "trusted_agent_identity": true,
+    "prompt_digest_present": true,
+    "tool_call_pair_present": true,
+    "response_digest_present": true,
+    "real_ebpf_events_present": true,
+    "process_tree_present": true,
+    "strict_policy_detected_shell": true,
+    "prompt_tool_kernel_causal_chain": true,
+    "coverage_complete": true,
+    "privacy_scan_pass": true,
+    "expected_policy_exit": true
+  },
+  "blockers": [],
+  "live_agent_started": true,
+  "runtime_probe": {
+    "schema_version": "tracechain-ebpf-probe-1.0",
+    "attempted": true,
+    "available": true,
+    "command": [
+      "/workspace/ebpf/build/tracechain-ebpf-collect",
+      "--probe"
+    ],
+    "returncode": 0,
+    "reasons": [],
+    "stdout": "{\"schema_version\":\"tracechain-ebpf-probe-1.0\",\"load\":true,\"attach\":true}\n",
+    "stderr": "",
+    "payload": {
+      "schema_version": "tracechain-ebpf-probe-1.0",
+      "load": true,
+      "attach": true
+    }
+  },
+  "command": [
+    "<python>",
+    "-m",
+    "tracechain_fd",
+    "agent-run",
+    "...",
+    "<parallel-provider-runners-without-prompt-or-credentials>"
+  ],
+  "returncode": 10,
+  "run_dir": "/workspace/runs/proj32-repeat30-final-20261122/real_agent/agent-run/run-agent-20261121T173546Z-74ada3bb",
+  "metrics": {
+    "event_count": 21740,
+    "ebpf_event_count": 21726,
+    "alert_count": 2995,
+    "provider_counts": {
+      "real-coder-a": {
+        "provider_records": 7,
+        "tool_start": 1,
+        "tool_end": 1,
+        "response": 2,
+        "invalid_json": 0
+      },
+      "real-coder-b": {
+        "provider_records": 7,
+        "tool_start": 1,
+        "tool_end": 1,
+        "response": 2,
+        "invalid_json": 0
+      }
+    },
+    "agent_count": 3
+  },
+  "privacy": {
+    "issues": [],
+    "prompt_sha256": "05de0f296b3e1e5d79d06733f4b961235cba93241ef85569a5b628ab08cb7106"
+  },
+  "evidence": {
+    "agent_result_sha256": "8a507bcad9d9de07e2b744a33f0ffcb89debd2d2b0cb4952a9476c9f9e21b6b4",
+    "agent_report_sha256": "7690fbc1bfca03dfdbfa765742adf9cc3b4abc0a6da99981946291bb6d4fcbd8",
+    "provider_redacted_sha256": {
+      "real-coder-b": "1fcadf58e317a882a1148260bf1de6b6b836508c26215d6374781151c49b0494",
+      "real-coder-a": "1fcadf58e317a882a1148260bf1de6b6b836508c26215d6374781151c49b0494"
+    }
+  },
+  "stderr_tail": ""
+}

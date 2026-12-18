@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <title>TraceChain-Agent · 多智能体系统级异常监测驾驶舱</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/remediation.css">
+  <link rel="stylesheet" href="/source-lens.css">
+  <link rel="stylesheet" href="/policy-gate.css">
+  <link rel="stylesheet" href="/trace-budget.css">
+  <link rel="stylesheet" href="/guardrail.css">
+  <link rel="stylesheet" href="/competition.css">
+  <link rel="stylesheet" href="/kernel-capability.css">
+  <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/live-graph-focus.css">
+  <link rel="stylesheet" href="/agent-monitor.css">
+  <link rel="stylesheet" href="/kernel-cockpit.css">
+</head>
+<body data-mode="presentation">
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <aside class="rail">
+    <a class="brand" href="#top" aria-label="TraceChain-Agent 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>TraceChain</b><small>AGENT / eBPF</small></span>
+    </a>
+    <nav aria-label="页面导航">
+      <a class="active" href="#live"><span>01</span>在线实验</a>
+      <a href="#overview"><span>02</span>全局态势</a>
+      <a href="#agentMonitor"><span>03</span>智能体监测</a>
+      <a class="expert-nav" href="#policyStudio"><span>04</span>策略门禁</a>
+      <a href="#readiness"><span>05</span>比赛就绪</a>
+      <a href="#runsSection"><span>06</span>证据档案</a>
+    </nav>
+    <div class="mode-switch" role="group" aria-label="界面模式">
+      <button class="active" type="button" data-ui-mode="presentation" aria-pressed="true"><i aria-hidden="true">▶</i><span>答辩模式<small>聚焦演示主线</small></span></button>
+      <button type="button" data-ui-mode="expert" aria-pressed="false"><i aria-hidden="true">⌘</i><span>专家模式<small>全部工程模块</small></span></button>
+    </div>
+    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false"><i aria-hidden="true">Ⅱ</i><span>暂停动态效果</span></button>
+    <div class="rail-foot"><span class="system-led"></span><div><strong id="serviceStatus">连接服务中</strong><small>本地可信执行环境</small></div></div>
+  </aside>
+
+  <main id="top" class="shell">
+    <section class="truth-bar" aria-label="当前系统证据状态">
+      <div class="truth-title"><i aria-hidden="true"></i><span><b>当前展示口径</b><small>结果来源与验证层级始终可见</small></span></div>
+      <div class="truth-item"><span>采集后端</span><strong id="truthBackend">strace 安全回退</strong><em class="evidence-level l3">L3</em></div>
+      <div class="truth-item"><span>内核能力</span><strong id="truthKernel">正在读取证据</strong><em class="evidence-level pending">核验中</em></div>
+      <div class="truth-item"><span>当前实验</span><strong id="truthExperiment">尚未启动</strong><em class="evidence-level pending">等待</em></div>
+    </section>
+    <header class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="kicker"><span>eBPF · MULTI-AGENT OBSERVABILITY</span><em>操作系统功能挑战赛道</em></p>
+        <h1>多智能体系统级<br><span>异常因果驾驶舱</span></h1>
+        <p class="hero-lead">贯通 Prompt、工具调用、Agent 进程树与内核文件/网络/FD 事件，实时识别逻辑死循环、越权操作、异常 Shell 和多智能体资源竞争。</p>
+        <div class="hero-actions"><a class="primary-action" href="#live">启动标准演示 <span aria-hidden="true">↗</span></a><button class="ghost-action" id="syncButton" type="button">同步证据库</button></div>
+        <div class="evidence-scale" aria-label="证据等级说明"><span><em class="evidence-level l2">L2</em>模型检验</span><span><em class="evidence-level l3">L3</em>真实工作负载</span><span><em class="evidence-level l4">L4</em>内核运行</span></div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="系统实时能力图">
+        <div class="orbit orbit-one"><i></i><i></i><i></i></div><div class="orbit orbit-two"><i></i><i></i><i></i><i></i></div>
+        <div class="core-pulse"><span>TRACE</span><strong>AI</strong><small>跨层因果内核</small></div>
+        <div class="floating-tag tag-a"><i></i>eBPF / strace 双后端</div><div class="floating-tag tag-b"><i></i>Agent 语义关联</div><div class="floating-tag tag-c"><i></i>FD 传播与异常归因</div>
+      </div>
+    </header>
+
+    <section class="glass-panel live-lab" id="live">
+      <div class="section-head live-head"><div><p class="section-no">01 / LIVE EXPERIMENT</p><h2>真实 Linux 在线实验</h2><p>白名单工作负载 · 增量状态机 · 可恢复检查点 · 完整离线复盘</p></div><span class="lab-state" id="taskState" aria-live="polite"><i aria-hidden="true"></i>待命</span></div>
+      <div class="lab-layout">
+        <div class="lab-control"><label><span>实验类型</span><select id="taskKind" name="task_kind" autocomplete="off"><option value="agent">多智能体跨层异常监测</option><option value="guardrail">GuardRail 主动防护</option><option value="collector_budget">TraceBudget 采集预算</option><option value="source_lens">SourceLens 源码定位</option><option value="remediation">自动修复闭环</option><option value="demo">标准检测场景</option><option value="topology_scale">传播拓扑实验室</option><option value="causal_stress">真实因果压力</option><option value="complex">复杂并发负载</option><option value="service">真实 Python 服务</option></select></label><label><span>场景 / 规模</span><select id="taskScenario" name="task_scenario" autocomplete="off"></select></label><details id="agentPolicyPanel" class="agent-policy-panel expert-only"><summary>配置本轮 Agent 检测策略（专家）</summary><p>规则选择改变告警判定；采集器仍记录白名单工作负载的事件。策略快照随任务保存。</p><div id="agentDetectorChoices" class="agent-detector-choices"></div><label><span>选择 Agent</span><select id="policyAgentId"></select></label><label><span>是否允许 Shell</span><input id="policyAllowShell" type="checkbox"></label><label><span>允许的网络端点（逗号分隔）</span><input id="policyNetwork" type="text" autocomplete="off"></label><label><span>允许访问的资源 ID（逗号分隔）</span><input id="policyResources" type="text" autocomplete="off"></label><small id="agentPolicyHint">正在读取后端策略模板</small></details><button id="startTask" class="launch-button" type="button"><span>启动真实采集</span><i aria-hidden="true">▶</i></button><p class="guard-note"><i aria-hidden="true">◆</i>只允许预定义无害实验，不接受任意命令、路径或提权操作。</p></div>
+        <div class="telemetry"><div class="telemetry-grid"><div><span>事件流</span><strong id="liveEvents">0</strong><small>events</small></div><div><span>进程实体</span><strong id="liveProcesses">0</strong><small>processes</small></div><div><span>原始日志</span><strong id="liveBytes">0 B</strong><small>raw trace</small></div><div><span>风险发现</span><strong id="liveFindings">0</strong><small>findings</small></div></div><div class="stream-line"><span></span><i></i><i></i><i></i><i></i></div><p id="taskMeta">选择场景后，页面会展示本轮实际采集后端与验收状态。</p><ol id="taskStages" class="task-stages" aria-label="真实采集阶段"><li>等待创建任务</li></ol></div>
+      </div>
+      <section class="kernel-cockpit" id="kernelCockpit" aria-labelledby="kernelCockpitTitle">
+        <header class="kernel-cockpit-head"><div><p class="section-no">LIVE / KERNEL OBSERVABILITY</p><h3 id="kernelCockpitTitle">内核观测驾驶舱</h3><p>真实事件驱动的 Agent → 内核通道 → 策略判定</p></div><strong id="cockpitBackend">等待实际采集后端</strong></header>
+        <div class="cockpit-metrics"><span>观测事件 <b id="cockpitEvents">0</b></span><span>已归属 Agent <b id="cockpitAgents">0</b></span><span>实际后端 <b id="cockpitCollector">待确认</b></span><span>覆盖 <b id="cockpitCoverage">核验中</b></span></div>
+        <div id="cockpitStages" class="cockpit-stages" aria-label="本轮采集进度">等待任务启动</div>
+        <div class="cockpit-story" aria-live="polite"><span class="cockpit-story-mark" id="cockpitStoryMark">实时观察</span><div><strong id="cockpitLiveHeadline">等待本轮真实事件</strong><p id="cockpitLiveSub">启动多智能体实验后，这里会跟随实际事件更新，不播放预设动画。</p></div><span class="cockpit-story-arrow" aria-hidden="true">→</span></div>
+        <div class="cockpit-stage" id="cockpitStage"><canvas id="kernelFlowCanvas" aria-hidden="true"></canvas>
+          <div class="cockpit-agent-column"><small>01 / 谁在操作</small><h4>Agent 身份</h4><p>语义登记与 PID 绑定</p><div id="cockpitAgentCards" class="cockpit-agent-cards"><span>等待身份登记</span></div></div>
+          <div class="cockpit-kernel-column"><small>02 / 内核看见了什么</small><div class="cockpit-kernel-core"><div class="cockpit-kernel-orbit"><span id="cockpitKernelCore">待确认</span></div><div><b>系统调用采集</b><em id="cockpitCollectorHint">等待实际后端确认</em></div></div><div class="cockpit-lanes"><div data-lane="process"><span>◉</span><label>进程与执行<small>fork · exec</small></label><b id="laneProcess">0</b></div><div data-lane="file"><span>▣</span><label>文件与路径<small>open · unlink</small></label><b id="laneFile">0</b></div><div data-lane="network"><span>⌁</span><label>网络与端点<small>connect · send</small></label><b id="laneNetwork">0</b></div><div data-lane="fd"><span>◇</span><label>FD 状态<small>dup · close</small></label><b id="laneFd">0</b></div></div></div>
+          <div class="cockpit-analysis-column"><small>03 / 为什么报警</small><h4>跨层关联</h4><p>Agent → 工具 → 进程 → 事件</p><div class="cockpit-analyzer"><span>身份与进程血缘</span><span>访问策略匹配</span><strong id="cockpitAlerts">0 条告警</strong><em id="cockpitVerdict">等待分析结果</em></div></div>
+        </div>
+        <div class="cockpit-bottom"><div><h4>真实事件流 <small>点击核对原始事件 ID</small></h4><div id="cockpitEventFeed" class="cockpit-event-feed">等待事件进入采集器</div></div><div><h4>本轮告警 <small>完成分析后显示</small></h4><div id="cockpitAlertFeed" class="cockpit-alert-feed">尚无已确认告警</div><div id="cockpitProof" class="cockpit-proof" aria-live="polite"></div></div></div>
+        <footer id="cockpitNote">画面只按本轮真实事件变化；原始事件完整保存在任务目录，屏幕仅显示有界样本。</footer>
+      </section>
+      <section class="live-causality" aria-labelledby="liveGraphTitle">
+        <div class="causality-head"><div><p class="section-no">LIVE CAUSALITY / BOUNDED PROJECTION</p><h3 id="liveGraphTitle">实时 FD 因果态势图</h3><p id="liveGraphIntro" class="graph-intro">敏感资源如何经进程和 FD 传到执行边界</p></div><div class="graph-legend"><span class="lg-resource" data-graph-kind="fd">资源</span><span class="lg-process" data-graph-kind="fd">进程</span><span class="lg-fd" data-graph-kind="fd">活动 FD</span><span class="lg-boundary" data-graph-kind="fd">执行边界</span><span class="lg-agent" data-graph-kind="agent" hidden>Agent</span><span class="lg-process" data-graph-kind="agent" hidden>归属进程</span><span class="lg-alert" data-graph-kind="agent" hidden>异常告警</span><strong id="liveGraphState">等待事件</strong></div></div>
+        <div class="graph-toolbar"><div class="graph-modes" role="group" aria-label="因果图呈现层级"><button id="graphOverview" type="button" aria-pressed="false">语义总览</button><button id="graphDetail" type="button" aria-pressed="false">投影明细</button><button id="graphCorridor" type="button" aria-pressed="false" disabled>因果走廊</button></div><form id="graphSearchForm" class="graph-search" role="search"><label><span>节点定位</span><input id="graphNodeSearch" type="search" autocomplete="off" spellcheck="false" placeholder="PID / FD / 资源 / 路径"></label><button type="submit">定位</button><em id="graphSearchState" aria-live="polite"></em></form><strong id="graphLodState">LOD 等待数据</strong></div>
+        <div class="live-graph-stage"><svg id="liveGraph" viewBox="0 0 760 300" role="group" aria-label="采集过程中的敏感资源、进程、文件描述符与执行边界关系；节点可使用回车或空格聚焦"></svg><div id="liveGraphEmpty" class="live-graph-empty"><i aria-hidden="true"></i><strong>等待真实系统调用</strong><span>启动实验后，节点和传播边会随状态机增量出现</span></div></div>
+        <div id="liveGraphFocus" class="live-graph-focus" aria-live="polite" hidden><span>当前因果焦点</span><div><strong id="liveGraphFocusTitle">—</strong><small id="liveGraphFocusDetail">—</small></div><button id="clearLiveGraphFocus" type="button">清除聚焦</button></div>
+        <div class="event-ticker"><span class="ticker-label">状态变更流</span><div id="liveEventTicker"><em>暂无事件</em></div></div>
+      </section>
+      <section class="demo-journey" aria-labelledby="demoJourneyTitle">
+        <header><div><p class="section-no">GUIDED DEMO / CAUSAL STORY</p><h3 id="demoJourneyTitle">一键答辩演示链</h3><p>选择典型场景，沿真实证据完成“采集—重建—判定—修复验证”。</p></div><span id="journeyVerdict">等待实验</span></header>
+        <div class="scenario-presets" role="group" aria-label="典型实验场景">
+          <button class="selected" type="button" data-task-kind="agent" data-task-scenario="all" aria-pressed="true"><i aria-hidden="true">00</i><span><b>多智能体综合异常</b><small>Prompt 到六类系统异常</small></span><em class="evidence-level l3">L3</em></button>
+          <button type="button" data-task-kind="demo" data-task-scenario="exposed" aria-pressed="false"><i aria-hidden="true">01</i><span><b>未修复暴露</b><small>建立违规因果基线</small></span><em class="evidence-level l3">L3</em></button>
+          <button type="button" data-task-kind="demo" data-task-scenario="scm_rights" aria-pressed="false"><i aria-hidden="true">02</i><span><b>跨进程传递</b><small>SCM_RIGHTS 外部来源</small></span><em class="evidence-level l3">L3</em></button>
+          <button type="button" data-task-kind="guardrail" data-task-scenario="concurrency_atomicity" aria-pressed="false"><i aria-hidden="true">03</i><span><b>并发主动防护</b><small>CLONE_FILES 原子快照</small></span><em class="evidence-level l3">L3</em></button>
+          <button type="button" data-task-kind="remediation" data-task-scenario="alias_gap" aria-pressed="false"><i aria-hidden="true">04</i><span><b>联合修复验收</b><small>安全与功能双验证</small></span><em class="evidence-level l3">L3</em></button>
+        </div>
+        <ol class="journey-steps" id="journeySteps">
+          <li class="active" data-step="environment"><i aria-hidden="true">1</i><span><b>环境检查</b><small>后端与能力协商</small></span></li>
+          <li data-step="collection"><i aria-hidden="true">2</i><span><b>真实采集</b><small>系统调用事件流</small></span></li>
+          <li data-step="reconstruction"><i aria-hidden="true">3</i><span><b>状态重建</b><small>FD 别名与传播</small></span></li>
+          <li data-step="decision"><i aria-hidden="true">4</i><span><b>策略判定</b><small>执行边界结论</small></span></li>
+          <li data-step="verification"><i aria-hidden="true">5</i><span><b>联合验证</b><small>安全与功能结果</small></span></li>
+        </ol>
+      </section>
+      <section class="performance-strip expert-only" aria-labelledby="performanceTitle">
+        <div class="performance-title"><div><p class="section-no">EVIDENCE BUDGET / LIVE PERFORMANCE</p><h3 id="performanceTitle">实时证据预算与吞吐</h3></div><span id="performanceMode">增量引擎待命</span></div>
+        <div class="performance-grid">
+          <div class="performance-card hot"><span>实时处理速率</span><strong id="liveRate">0</strong><small>events / s</small><svg id="rateSparkline" viewBox="0 0 120 26" aria-hidden="true"></svg></div>
+          <div class="performance-card"><span>最近轮询耗时</span><strong id="livePoll">0 ms</strong><small>incremental poll</small><b style="--fill:0%" id="pollBudgetBar"></b></div>
+          <div class="performance-card"><span>单路径证明窗口</span><strong id="proofWindow">0 / 12</strong><small>bounded evidence</small><b style="--fill:0%" id="proofBudgetBar"></b></div>
+          <div class="performance-card compact"><span>已压缩因果事件</span><strong id="proofOmitted">0</strong><small>omitted history</small><b style="--fill:0%" id="compactBudgetBar"></b></div>
+          <div class="performance-card"><span>检查点 / 写入耗时</span><strong id="checkpointMetric">0 B</strong><small id="checkpointLatency">0 ms · recoverable</small></div>
+          <div class="performance-card"><span>浏览器图投影</span><strong id="projectionMetric">0 / 0</strong><small>nodes / edges · bounded</small></div>
+        </div>
+      </section>
+      <section class="trace-budget-cockpit idle expert-only" id="traceBudgetCockpit" aria-labelledby="traceBudgetTitle">
+        <header class="budget-head">
+          <div><p class="section-no">TRACEBUDGET / ADAPTIVE COLLECTION</p><h3 id="traceBudgetTitle">低开销自适应采集舱</h3><p>能力探测、后端协商、聚焦采集与语义等价验证在同一条真实证据链上完成。</p></div>
+          <span id="budgetState" aria-live="polite"><i></i>WAITING</span>
+          <button class="module-launch-shortcut" type="button" data-task-kind="collector_budget" data-task-scenario="profile_compare" data-task-jump="live">载入采集实验</button>
+        </header>
+        <p class="module-empty-hint">这里显示“当前在线任务”的结果。载入采集实验后，在“真实 Linux 在线实验”区点击启动，数据会随任务实时更新。</p>
+        <div class="budget-negotiation" aria-label="采集后端协商路径">
+          <div class="budget-backend ebpf"><span>01 · PREFERRED</span><strong>eBPF CO-RE</strong><small>内核能力与权限探针</small><em id="budgetEbpf">待能力探测</em></div>
+          <div class="budget-negotiation-link"><span></span><b>能力不足时安全降级</b><i aria-hidden="true">›</i></div>
+          <div class="budget-backend focused"><span>02 · SAFE FALLBACK</span><strong id="budgetBackend">等待后端协商</strong><small id="budgetModel">声明系统调用模型</small><em id="budgetBackendState">IDLE</em></div>
+        </div>
+        <div class="budget-compare">
+          <article class="budget-lane full" id="budgetFullLane">
+            <div class="budget-lane-label"><span>CONTROL</span><strong>FULL STRACE</strong><small>全量系统调用基线</small></div>
+            <div class="budget-pipeline" aria-label="全量采集管线"><i class="source"></i><span class="packet p1"></span><span class="packet p2"></span><span class="packet p3"></span><b style="--load:0%" id="budgetFullBar"></b><i class="sink"></i></div>
+            <div class="budget-lane-result"><span>原始日志</span><strong id="budgetFullBytes">—</strong><em id="budgetFullMs">— ms</em></div>
+          </article>
+          <div class="budget-filter-core" aria-hidden="true"><span>MODEL</span><strong id="budgetSyscalls">—</strong><small>SYSCALLS</small><i></i></div>
+          <article class="budget-lane focused" id="budgetFocusedLane">
+            <div class="budget-lane-label"><span>ADAPTIVE</span><strong>FOCUSED STRACE</strong><small>仅采集 FD 因果必需事件</small></div>
+            <div class="budget-pipeline" aria-label="聚焦采集管线"><i class="source"></i><span class="packet p1"></span><span class="packet p2"></span><b style="--load:0%" id="budgetFocusedBar"></b><i class="sink"></i></div>
+            <div class="budget-lane-result"><span>原始日志</span><strong id="budgetFocusedBytes">—</strong><em id="budgetFocusedMs">— ms</em></div>
+          </article>
+        </div>
+        <div class="budget-verification">
+          <div class="budget-verdict"><span>SEMANTIC PARITY</span><strong id="budgetEquivalence">—</strong><small id="budgetEquivalenceNote">等待全量 / 聚焦双轨复盘</small></div>
+          <div><span>日志缩减</span><strong id="budgetReduction">—</strong><small>raw trace reduction</small><b style="--score:0%" id="budgetReductionBar"></b></div>
+          <div><span>采集耗时变化</span><strong id="budgetElapsedReduction">—</strong><small>median elapsed delta</small><b style="--score:0%" id="budgetElapsedBar"></b></div>
+          <div><span>语义等价率</span><strong id="budgetParity">—</strong><small>decision / coverage / function</small><b style="--score:0%" id="budgetParityBar"></b></div>
+        </div>
+      </section>
+      <section class="guardrail-cockpit idle" id="guardrailCockpit" aria-labelledby="guardrailTitle">
+        <header class="guardrail-head">
+          <div><p class="section-no">GUARDRAIL / KERNEL FD SNAPSHOT</p><h3 id="guardrailTitle">执行边界主动防护闭环</h3><p>同一真实工作负载先审计暴露，再以私有 FD 表快照执行最小别名收敛，并联合验证并发安全与功能完整性。</p></div>
+          <span id="guardrailState" aria-live="polite"><i></i>待命</span>
+          <button class="module-launch-shortcut" type="button" data-task-kind="guardrail" data-task-scenario="exec_boundary" data-task-jump="live">载入防护实验</button>
+        </header>
+        <p class="module-empty-hint">此面板只在 GuardRail 实验运行时激活；载入后到在线实验区启动，完成后展示审计、防护和功能保留结果。</p>
+        <div class="guardrail-context">
+          <div><span>保护目标</span><strong id="guardrailTarget">—</strong></div>
+          <div><span>防护机制</span><strong id="guardrailMechanism">—</strong></div>
+          <div><span>执行模式</span><strong id="guardrailMode">—</strong></div>
+        </div>
+        <div class="guardrail-dual-track">
+          <article class="guardrail-track audit" id="guardrailAuditTrack">
+            <header><span>01 / AUDIT TRACK</span><em id="guardrailAuditState">WAIT</em></header>
+            <div class="guardrail-track-core"><div class="guardrail-node"><i></i><b>敏感资源</b></div><div class="guardrail-stream" aria-hidden="true"><span></span><i></i><i></i><i></i></div><div class="guardrail-node boundary"><i></i><b>EXEC 边界</b></div></div>
+            <footer><div><span>审计结论</span><strong id="guardrailAuditDecision">—</strong></div><div><span>真实事件</span><strong id="guardrailAuditEvents">—</strong></div></footer>
+          </article>
+          <div class="guardrail-shield" id="guardrailShield" style="--guard:0deg" aria-label="GuardRail 联合验证状态"><div><span>JOINT</span><strong id="guardrailShieldVerdict">IDLE</strong><small>SECURITY + FUNCTION</small></div><i aria-hidden="true"></i></div>
+          <article class="guardrail-track enforce" id="guardrailEnforceTrack">
+            <header><span>02 / ENFORCE TRACK</span><em id="guardrailEnforceState">WAIT</em></header>
+            <div class="guardrail-track-core"><div class="guardrail-node"><i></i><b>敏感资源</b></div><div class="guardrail-stream" aria-hidden="true"><span></span><i></i><i></i><i></i></div><div class="guardrail-node boundary"><i></i><b>受控边界</b></div></div>
+            <footer><div><span>执行结论</span><strong id="guardrailEnforceDecision">—</strong></div><div><span>真实事件</span><strong id="guardrailEnforceEvents">—</strong></div></footer>
+          </article>
+        </div>
+        <div class="guardrail-results">
+          <article><span>安全结论</span><strong id="guardrailSecurity">—</strong><small>敏感 FD 不再越过边界</small><b id="guardrailSecurityBar" style="--guard-score:0%"></b></article>
+          <article><span>功能保留</span><strong id="guardrailFunction">—</strong><small>目标程序输出与退出状态</small><b id="guardrailFunctionBar" style="--guard-score:0%"></b></article>
+          <article><span>实际收敛别名</span><strong id="guardrailBlockedAliases">—</strong><small>唯一 FD · CLOEXEC / CLOSE</small><b id="guardrailAliasBar" style="--guard-score:0%"></b></article>
+          <article><span>失败闭锁</span><strong id="guardrailFailClosed">—</strong><small>严格模式可验证状态</small><b id="guardrailFailClosedBar" style="--guard-score:0%"></b></article>
+          <article><span>执行热路径增量</span><strong id="guardrailMedianOverhead">—</strong><small>paired median · 不含归档</small><b id="guardrailMedianBar" style="--guard-score:0%"></b></article>
+          <article><span>执行增量 P95</span><strong id="guardrailP95Overhead">—</strong><small>WSL 调度尖峰不裁剪</small><b id="guardrailP95Bar" style="--guard-score:0%"></b></article>
+        </div>
+        <div class="guardrail-evidence"><span><i></i>真实证据路径</span><code id="guardrailEvidencePath">等待 GuardRail 实验生成审计档案</code><em id="guardrailEvidenceState">NO EVIDENCE</em></div>
+      </section>
+      <section class="topology-observatory expert-only" aria-labelledby="topologyTitle">
+        <div class="topology-stage">
+          <div class="topology-heading"><div><p class="section-no">PROCESS PROPAGATION / SCALE RADAR</p><h3 id="topologyTitle">规模化传播拓扑雷达</h3></div><span id="topologyMode">等待真实进程树</span></div>
+          <svg id="topologyRadar" viewBox="0 0 620 230" role="img" aria-label="真实进程树的分层传播雷达"></svg>
+          <div class="radar-scan" aria-hidden="true"></div>
+        </div>
+        <div class="topology-metrics">
+          <div><span>进程覆盖</span><strong id="topologyProcesses">0 / 0</strong><small>observed / target</small></div>
+          <div><span>传播深度</span><strong id="topologyDepth">0</strong><small>fork generations</small></div>
+          <div><span>敏感资源</span><strong id="topologyResources">0</strong><small>protected entries</small></div>
+          <div><span>执行边界</span><strong id="topologyBoundaries">0</strong><small>leaf exec targets</small></div>
+          <div class="pressure"><span>投影压力</span><strong id="topologyPressure">0%</strong><small id="topologyProjection">0 visible · 0 folded</small><b id="topologyPressureBar" style="--fill:0%"></b></div>
+        </div>
+      </section>
+      <section class="remediation-cockpit" aria-labelledby="remediationTitle">
+        <div class="repair-head"><div><p class="section-no">EVIDENCE-DRIVEN REMEDIATION / JOINT VALIDATION</p><h3 id="remediationTitle">自动修复决策舱</h3><p>真实违规证据生成建议 · 同源别名完整覆盖 · 安全与功能联合验收</p></div><span id="remediationState">等待修复闭环</span></div>
+        <div class="repair-body">
+          <div id="repairRing" class="repair-ring" style="--repair:0deg"><div><strong id="repairCoverage">0%</strong><span>建议覆盖</span></div></div>
+          <div class="repair-pipeline" id="repairPipeline">
+            <article><i>01</i><div><strong>根因归纳</strong><span>等待真实违规与别名证据</span></div><b>WAIT</b></article>
+            <article><i>02</i><div><strong>最小覆盖修复</strong><span>覆盖全部 residual FD / open_id</span></div><b>WAIT</b></article>
+            <article><i>03</i><div><strong>联合回归验收</strong><span>安全、功能与过度修复三重检查</span></div><b>WAIT</b></article>
+          </div>
+          <div class="repair-verdicts"><div><span>安全目标</span><strong id="repairSecurity">—</strong></div><div><span>功能完整</span><strong id="repairFunction">—</strong></div><div><span>过度修复</span><strong id="repairOverfix">—</strong></div><div><span>修复动作</span><strong id="repairActions">0</strong></div></div>
+        </div>
+      </section>
+      <section class="source-lens expert-only" aria-labelledby="sourceLensTitle">
+        <div class="source-lens-head"><div><p class="section-no">STRACE -K / ELF / ADDR2LINE</p><h3 id="sourceLensTitle">SourceLens 源码定位舱</h3><p>系统调用证据 → 用户态栈 → ELF 装载基址 → 真实源码行</p></div><span id="sourceLensState">等待符号证据</span></div>
+        <div class="source-lens-body">
+          <div class="source-route" aria-hidden="true"><div><i>01</i><b>SYSCALL</b><span>strace -k</span></div><em>›</em><div><i>02</i><b>FRAME</b><span>ELF symbol</span></div><em>›</em><div><i>03</i><b>SOURCE</b><span>file : line</span></div></div>
+          <div class="source-code"><header><span><i></i><i></i><i></i></span><strong id="sourceFile">等待真实工程源码</strong><em id="sourceEngine">SOURCE MAP IDLE</em></header><div class="code-line dim"><b>210</b><code>int protected_fd = safe_open(path);</code></div><div class="code-line active" id="sourceActiveLine"><b>—</b><code>等待调用点解析…</code><span>TRACE HIT</span></div><div class="code-line dim"><b>214</b><code>execve(target, argv, environ);</code></div></div>
+          <div class="source-stats"><div><span>精确行号</span><strong id="sourceExact">0 / 0</strong></div><div><span>行号覆盖</span><strong id="sourceCoverage">0%</strong></div><div><span>用户态栈帧</span><strong id="sourceFrames">0</strong></div><div><span>关键事件</span><strong id="sourceEvent">—</strong></div></div>
+        </div>
+      </section>
+      <div class="terminal expert-only"><div class="terminal-bar"><span><i></i><i></i><i></i></span><strong>tracechain://live-stream</strong><em id="terminalStatus">IDLE</em></div><pre id="taskLog" aria-live="polite">$ 等待实验启动…</pre></div>
+    </section>
+
+    <section class="metric-grid" aria-label="全局运行指标">
+      <article class="metric-card"><div class="metric-icon">Σ</div><div><span>累计分析运行</span><strong id="total">—</strong><small id="syncTime">正在同步数据库</small></div></article>
+      <article class="metric-card danger"><div class="metric-icon">!</div><div><span>确认异常运行</span><strong id="violations">—</strong><small>可回溯到原始证据</small></div></article>
+      <article class="metric-card safe"><div class="metric-icon">✓</div><div><span>策略边界通过</span><strong id="passes">—</strong><small>仅限声明覆盖范围</small></div></article>
+      <article class="metric-card amber"><div class="metric-icon">?</div><div><span>证据不足</span><strong id="unknown">—</strong><small>保守拒绝默认安全</small></div></article>
+      <article class="metric-card"><div class="metric-icon">⌁</div><div><span>累计系统调用事件</span><strong id="eventTotal">—</strong><small>来源于真实或留证运行</small></div></article>
+      <article class="metric-card"><div class="metric-icon">◇</div><div><span>覆盖完整运行</span><strong id="coverageTotal">—</strong><small id="coverageRate">—</small></div></article>
+    </section>
+
+    <section class="overview-grid">
+      <article class="glass-panel distribution-panel">
+        <div class="section-head"><div><p class="section-no">01 / SECURITY POSTURE</p><h2>策略判定分布</h2></div><span class="live-chip"><i></i>真实证据索引</span></div>
+        <div class="distribution-body"><div id="decisionDonut" class="donut" style="--danger:0deg;--safe:0deg;--warn:0deg"><div><strong id="donutTotal">0</strong><span>运行样本</span></div></div><div class="legend"><div><i class="legend-danger"></i><span>确认异常</span><strong id="legendViolation">0</strong></div><div><i class="legend-safe"></i><span>策略通过</span><strong id="legendPass">0</strong></div><div><i class="legend-warn"></i><span>证据不足</span><strong id="legendUnknown">0</strong></div><div><i class="legend-muted"></i><span>不适用</span><strong id="legendNa">0</strong></div></div></div>
+      </article>
+      <article class="glass-panel capability-panel">
+        <div class="section-head"><div><p class="section-no">02 / CORE CAPABILITY</p><h2>核心能力矩阵</h2></div><span class="version-chip">ENGINE 1.0</span></div>
+        <div class="capability-list">
+          <div><span><i>01</i>系统调用真实采集</span><em>STRACE / LINUX</em><b style="--score:96%"></b></div><div><span><i>02</i>描述符别名传播</span><em>DUP / FORK / SCM</em><b style="--score:94%"></b></div><div><span><i>03</i>执行边界策略判定</span><em>EXECVE / EXECVEAT</em><b style="--score:92%"></b></div><div><span><i>04</i>紧凑因果证明</span><em>BOUND 12 EVENTS</em><b style="--score:98%"></b></div><div><span><i>05</i>修复与功能联合验证</span><em>SECURITY + FUNCTION</em><b style="--score:90%"></b></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="agent-observatory loading" id="agentMonitor" aria-labelledby="agentMonitorTitle">
+      <header class="agent-observatory-head">
+        <div><p class="section-no">03 / PROMPT-TO-KERNEL CAUSALITY</p><h2 id="agentMonitorTitle">多智能体异常观测中心</h2><p>不是按进程名猜测主体：Agent 主动注册语义身份，PID/TID/进程血缘与内核事件确定性关联。</p></div>
+        <span id="agentMonitorState" aria-live="polite"><i></i>正在读取跨层证据</span>
+      </header>
+      <div class="agent-stat-grid">
+        <article><span>跨层运行</span><strong id="agentRunCount">—</strong><small>indexed runs</small></article>
+        <article><span>观测 Agent</span><strong id="agentCount">—</strong><small>agent identities</small></article>
+        <article class="danger"><span>系统级告警</span><strong id="agentAlertCount">—</strong><small>attributed alerts</small></article>
+        <article><span>完整证据率</span><strong id="agentCoverageRate">—</strong><small>fail-closed coverage</small></article>
+      </div>
+      <div class="agent-observatory-body">
+        <div class="agent-run-stream">
+          <div class="agent-panel-title"><span>LIVE ARCHIVE</span><strong>最近真实观测</strong><em id="agentCollectorState">等待采集后端</em></div>
+          <div id="agentLatest" class="agent-run-list"><p class="agent-empty"><span class="loader"></span>正在装载 Agent 运行</p></div>
+        </div>
+        <div class="agent-causal-stage">
+          <div class="agent-panel-title"><span>CAUSAL PROOF</span><strong>Prompt → 内核异常</strong><em>最多 12 个关键节点</em></div>
+          <div id="agentCausalPreview" class="agent-causal-preview"><div class="agent-empty-graph"><i></i><strong>选择一条观测运行</strong><span>查看 Prompt、Tool Call、进程边界和高危操作的因果走廊</span></div></div>
+        </div>
+      </div>
+      <footer class="agent-trust-strip"><span><i></i>身份注册</span><b>→</b><span><i></i>进程血缘</span><b>→</b><span><i></i>文件 / 网络 / FD</span><b>→</b><span class="hot"><i></i>异常归因</span><em>未知身份、丢失事件与覆盖缺口一律不会默认安全</em></footer>
+    </section>
+
+    <section class="policy-studio expert-only" id="policyStudio" aria-labelledby="policyStudioTitle">
+      <div class="policy-studio-head"><div><p class="section-no">POLICYFORGE / GATEFLOW</p><h2 id="policyStudioTitle">策略工程与 CI 门禁中枢</h2><p>把资源边界编译成拒绝矩阵，用真实运行阻断新增暴露、证据缺口和功能回归。</p></div><span>POLICY AS CODE</span></div>
+      <div class="policy-studio-grid">
+        <article class="forge-console">
+          <header><div><i>01</i><strong>PolicyForge</strong><span>访问传播策略编译器</span></div><em id="forgeState">WAITING INPUT</em></header>
+          <div class="forge-form">
+            <label><span>策略标识</span><input id="forgePolicyId" name="policy_id" autocomplete="off" value="项目插件隔离策略" maxlength="120"></label>
+            <label><span>敏感资源 · 每行 ID=路径</span><textarea id="forgeResources" name="policy_resources" autocomplete="off" rows="3" spellcheck="false">配置密钥=${PROJECT_ROOT}/config/secret.env
+审计日志=${RUN_ROOT}/data/audit.log</textarea></label>
+            <label><span>目标子程序 · 每行 ID=可执行文件</span><textarea id="forgeTargets" name="policy_targets" autocomplete="off" rows="3" spellcheck="false">报告插件=${PROJECT_ROOT}/build/reporter</textarea></label>
+            <label><span>显式允许 · 每行 目标:资源</span><textarea id="forgeAllows" name="policy_allows" autocomplete="off" rows="2" spellcheck="false">报告插件:审计日志</textarea></label>
+          </div>
+          <div class="forge-actions"><button id="compilePolicy" type="button">编译策略矩阵 <b>⌘</b></button><button id="downloadPolicy" type="button" disabled>下载 policy.json</button></div>
+          <div class="matrix-wrap"><div class="matrix-head"><span>RESOURCE × EXEC BOUNDARY</span><strong id="matrixDigest">尚未编译</strong></div><div id="policyMatrix" class="policy-matrix"><p>输入资源与子程序后，所有未显式允许的组合默认拒绝。</p></div></div>
+        </article>
+        <article class="gate-console">
+          <header><div><i>02</i><strong>GateFlow</strong><span>严格 / 基线差异门禁</span></div><em id="gateState">IDLE</em></header>
+          <div class="gate-selector"><label><span>候选真实运行</span><select id="gateRun" name="gate_run" autocomplete="off"></select></label><label><span>历史债务基线</span><select id="gateBaseline" name="gate_baseline" autocomplete="off"><option value="">无基线 · 严格阻断</option></select></label><button id="evaluateGate" type="button">执行门禁判定 <b aria-hidden="true">▶</b></button></div>
+          <div class="gate-orbit" id="gateOrbit" style="--gate:0deg"><div><small>CI GATE</small><strong id="gateVerdict">READY</strong><span id="gateExit">EXIT —</span></div></div>
+          <div class="gate-pipeline" id="gatePipeline"><div><i></i><span>安全暴露</span><strong>WAIT</strong></div><div><i></i><span>证据覆盖</span><strong>WAIT</strong></div><div><i></i><span>功能完整</span><strong>WAIT</strong></div></div>
+          <p id="gateReason" class="gate-reason">选择证据库中的真实运行。无基线时阻断全部暴露；选择基线后只阻断新增类型或出现次数增长。</p>
+          <div class="gate-outputs"><span><b>JSON</b> 稳定机器码</span><span><b>SARIF</b> 源码告警</span><span><b>0/10/11/12</b> CI 退出码</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="competition-hub glass-panel loading" id="readiness" aria-labelledby="readinessTitle">
+      <header class="competition-head">
+        <div><p class="section-no">04 / COMPETITION RELEASE GATE</p><h2 id="readinessTitle">功能赛道比赛就绪中心</h2><p>技术证据与正式提交材料分轨核验，任何缺项都不会被默认成通过。</p></div>
+        <span id="readinessStatus" aria-live="polite"><i></i>正在读取门禁证据</span>
+      </header>
+      <div class="competition-body">
+        <div class="readiness-core">
+          <div class="readiness-rings" id="readinessRings" style="--technical-angle:0deg;--formal-angle:0deg" aria-label="技术与正式提交门禁完成度">
+            <div><span>TECH</span><strong id="readinessCoreValue">—</strong><small>技术门禁</small></div>
+          </div>
+          <div class="readiness-numbers">
+            <article><span>技术证据</span><strong id="readinessTechnicalCount">—</strong><small>real evidence gates</small><b id="readinessTechnicalBar" style="--score:0%"></b></article>
+            <article><span>正式材料</span><strong id="readinessFormalCount">—</strong><small>submission gates</small><b id="readinessFormalBar" style="--score:0%"></b></article>
+          </div>
+          <p id="readinessUpdated">等待比赛门禁摘要</p>
+          <a id="readinessReport" href="/api/readiness/report" target="_blank" rel="noopener" hidden>打开完整门禁报告 <span>↗</span></a>
+          <a id="readinessContinuousReport" href="/api/readiness/continuous-report" target="_blank" rel="noopener" hidden>打开最新连续验收报告 <span>↗</span></a>
+        </div>
+        <div class="readiness-gates">
+          <article class="gate-lane technical"><header><div><span>01 / TECHNICAL</span><h3>系统能力与真实证据</h3></div><em id="readinessTechnicalState">WAIT</em></header><ul id="readinessTechnicalList"><li class="waiting"><i></i><div><b>等待后端证据</b><small>正在读取技术门禁</small></div></li></ul></article>
+          <article class="gate-lane formal"><header><div><span>02 / SUBMISSION</span><h3>正式提交完整性</h3></div><em id="readinessFormalState">WAIT</em></header><ul id="readinessFormalList"><li class="waiting"><i></i><div><b>等待材料清单</b><small>正在读取正式提交门禁</small></div></li></ul></article>
+        </div>
+      </div>
+      <section class="kernel-capability-deck loading expert-only" id="kernelCapabilities" aria-labelledby="kernelCapabilityTitle">
+        <header><div><span>KERNEL TRUST PLANE / LIVE EVIDENCE</span><h3 id="kernelCapabilityTitle">内核采集与执行门禁能力矩阵</h3></div><em id="kernelCapabilityState">读取证据中</em></header>
+        <div class="kernel-capability-grid">
+          <article><span>01 / CO-RE BUILD</span><strong id="kernelCollectorBuild">—</strong><small id="kernelCollectorHash">等待加载器摘要</small><b></b></article>
+          <article><span>02 / COLLECTOR LOAD</span><strong id="kernelCollectorRuntime">—</strong><small id="kernelCollectorProbe">等待无工作负载探针</small><b></b></article>
+          <article><span>03 / BPF LSM GATE</span><strong id="kernelGuardRuntime">—</strong><small id="kernelLsmState">等待LSM状态</small><b></b></article>
+          <article><span>04 / KERNEL FD INDEX</span><strong id="kernelFdIndex">—</strong><small id="kernelFdIndexScope">等待索引能力契约</small><b></b></article>
+          <article><span>05 / OPENSSL UPROBE</span><strong id="kernelTlsRuntime">—</strong><small id="kernelTlsScope">等待受限明文证据</small><b></b></article>
+          <article class="fallback"><span>06 / ATOMIC RELEASE</span><strong id="kernelFallback">—</strong><small id="kernelFallbackScope">探针就绪前保持目标停止</small><b></b></article>
+          <article><span>07 / DUAL PROBE E2E</span><strong id="kernelAtomicRuntime">—</strong><small id="kernelAtomicScope">等待真实联合验收</small><b></b></article>
+        </div>
+        <footer><span id="kernelPlatform">等待Linux内核证据</span><strong id="kernelBlockers">能力状态尚未载入</strong><a id="kernelCapabilityReport" href="/api/kernel-capabilities/report" target="_blank" rel="noopener" hidden>查看内核证据 ↗</a><a id="kernelModelReport" href="/api/kernel-capabilities/model-report" target="_blank" rel="noopener" hidden>查看模型检验 ↗</a><a id="kernelTlsReport" href="/api/kernel-capabilities/tls-report" target="_blank" rel="noopener" hidden>查看 TLS 证据 ↗</a><a id="kernelAtomicReport" href="/api/kernel-capabilities/atomic-report" target="_blank" rel="noopener" hidden>查看双探针验收 ↗</a></footer>
+      </section>
+      <footer class="competition-next"><span>NEXT PRIORITY</span><strong id="readinessNext">读取当前最高优先级缺口…</strong><small>门禁只读取真实 JSON 结果，不从界面文字推断通过状态。</small></footer>
+    </section>
+
+    <section class="glass-panel runs-panel" id="runsSection">
+      <div class="section-head runs-head"><div><p class="section-no">05 / EVIDENCE ARCHIVE</p><h2>可审计运行档案</h2><p>点击“因果视图”即可在当前页面检查进程关系、FD 传播与关键系统调用。</p></div><div class="filters"><label class="search-box"><span aria-hidden="true">⌕</span><input id="runSearch" name="run_search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索场景或运行编号…"></label><select id="decisionFilter" name="decision_filter" autocomplete="off" aria-label="按策略结论筛选"><option value="">全部结论</option><option value="VIOLATION">确认异常</option><option value="PASS">策略通过</option><option value="INCONCLUSIVE">证据不足</option><option value="NOT_APPLICABLE">不适用</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>运行档案</th><th>策略结论</th><th>修复 / 功能</th><th>事件规模</th><th>证据质量</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="runs"><tr><td colspan="7" class="empty"><span class="loader"></span>正在装载真实运行结果</td></tr></tbody></table></div>
+      <nav class="archive-pagination" aria-label="运行档案分页"><button id="archivePrevious" type="button">上一页</button><strong id="archivePageStatus" aria-live="polite">第 1 / 1 页</strong><button id="archiveNext" type="button">下一页</button><label><span>每页</span><select id="archivePageSize" name="archive_page_size" autocomplete="off"><option value="25">25 条</option><option value="50">50 条</option><option value="100">100 条</option></select></label></nav>
+      <div class="table-footer"><span id="visibleCount">—</span><em>浏览器仅渲染当前页；SQLite 只保存可重建摘要，原始证据保存在 runs/。</em></div>
+    </section>
+    <footer><span>TRACECHAIN-AGENT</span><p>基于 eBPF 的多智能体系统级异常监测与跨层因果归因系统</p><em>NON-INTRUSIVE · AUDITABLE · FAIL-CLOSED</em></footer>
+  </main>
+
+  <div id="detailBackdrop" class="detail-backdrop" hidden></div>
+  <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle" tabindex="-1" inert><div class="drawer-head"><div><p class="section-no">CAUSAL EVIDENCE VIEW</p><h2 id="detailTitle">运行因果视图</h2></div><button id="closeDetail" type="button" aria-label="关闭详情">×</button></div><div id="detailContent" class="drawer-content"><div class="detail-loading"><span class="loader"></span>正在读取关键证据…</div></div></aside>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

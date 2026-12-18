@@ -1,0 +1,26 @@
+{
+  "schema_version": "tracechain-docker-competition-attestation-1.0",
+  "created_utc": "2026-11-21T17:41:00.7784483+00:00",
+  "started_utc": "2026-11-21T17:34:55.9136145+00:00",
+  "image": "tracechain-agent-competition:2026-p0",
+  "image_id": "sha256:033a280e05a97c6b382bd56ac674b57e3f183a3c3353d5edb65511bc4b6202fd",
+  "container_removed": true,
+  "privileged": false,
+  "user": "0:0",
+  "pid_mode": "host",
+  "network_mode": "bridge",
+  "cap_add": [
+    "BPF",
+    "PERFMON",
+    "SYS_ADMIN"
+  ],
+  "security_options": [
+    "seccomp=unconfined",
+    "label=disable"
+  ],
+  "source_handling": "host project read-only bind; copied to disposable container layer; only evidence exported after exit",
+  "credential_handling": "host auth.json read-only bind; copied to container tmpfs; value never recorded",
+  "repeat": 30,
+  "output": "runs/proj32-repeat30-final-20261122",
+  "exit_code": 1
+}
